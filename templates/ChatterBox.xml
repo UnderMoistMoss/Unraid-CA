@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>ChatterBox</Name>
+  <Repository>travisvn/chatterbox-tts-api:gpu</Repository>
+  <Registry>https://hub.docker.com/r/travisvn/chatterbox-tts-api</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support/>
+  <Project>https://github.com/travisvn/chatterbox-tts-api</Project>
+  <ReadMe>https://github.com/travisvn/chatterbox-tts-api</ReadMe>
+  <Overview>Local text-to-speech server with voice cloning and an OpenAI-compatible API, so apps that can talk to OpenAI speech endpoints can use it by changing the base URL. Speech is generated on your own NVIDIA GPU and nothing is sent to the cloud.&#13;
+&#13;
+Credits&#13;
+- API server: Chatterbox TTS API by travisvn (AGPL-3.0 licence). Original project and image: github.com/travisvn/chatterbox-tts-api&#13;
+- Voice model: Chatterbox by Resemble AI (MIT licence): github.com/resemble-ai/chatterbox&#13;
+- This template only packages the existing image for Unraid and is not affiliated with either project.&#13;
+&#13;
+Requirements&#13;
+- An NVIDIA GPU with the Nvidia Driver plugin installed. Add --runtime=nvidia to Extra Parameters and keep NVIDIA_VISIBLE_DEVICES and NVIDIA_DRIVER_CAPABILITIES set.&#13;
+- Plan for about 4 GB of GPU memory in use while the model is loaded, and several GB of disk space for the model.&#13;
+- CPU-only mode is not recommended and some older CPUs without AVX instructions cannot run it.&#13;
+&#13;
+First start&#13;
+- The model downloads on first start and can take 5 to 10 minutes. Watch the container Logs and wait for the line saying the model initialized.&#13;
+- The HF_HOME variable points the download at the cache folder you map. Keep that folder mapped, or the model downloads again every time the container is recreated.&#13;
+&#13;
+Setting up your voice&#13;
+- Put a clean recording of the voice you want in the voices folder, and set VOICE_SAMPLE_PATH to its path inside the container, for example /voices/myvoice.wav.&#13;
+- Best results come from 10 to 20 seconds of clear speech with no music or background noise, in one steady take. MP3 and WAV both work. Very long files are slower and do not sound better.&#13;
+- Only clone a voice you have permission to use.&#13;
+&#13;
+Using it&#13;
+- The server listens on port 5123 inside the container. This image uses 5123, not the 4123 shown in the newer project README, so leave the container port alone and change only the host port if needed.&#13;
+- API documentation is at the web address of the host and port, followed by /docs. The speech endpoint is /v1/audio/speech.&#13;
+- Any model name and voice name are accepted in OpenAI-style requests. This version always speaks in the voice from VOICE_SAMPLE_PATH.&#13;
+- Requests are limited to about 3000 characters of text at a time.&#13;
+- There is no web interface. The WebUI button opens the API documentation page, where you can try requests. Use http, not https.&#13;
+&#13;
+Security&#13;
+- The API has no login. Do not forward this port on your router or publish it through a reverse proxy. Anyone who can reach it can generate speech in your cloned voice.&#13;
+- Keep it on your local network only.</Overview>
+  <Category>AI:</Category>
+  <WebUI>http://[IP]:[PORT:5123]/docs</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/icons/chatterbox-tts.png</Icon>
+  <ExtraParams>--runtime=nvidia</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>NVIDIA GPU with the Nvidia Driver plugin installed.</Requires>
+  <Config Name="Model cache" Target="/cache" Default="/mnt/user/appdata/chatterbox/cache" Mode="rw" Description="Where the downloaded voice model is stored. Keep this mapped so the model is not downloaded again." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/chatterbox/cache</Config>
+  <Config Name="Voices" Target="/voices" Default="/mnt/user/appdata/chatterbox/voices" Mode="rw" Description="Put your voice sample recordings (WAV or MP3) here." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/chatterbox/voices</Config>
+  <Config Name="Long text jobs" Target="/data/long_text_jobs" Default="/mnt/user/appdata/chatterbox/longtext" Mode="rw" Description="Temporary data for long text-to-speech jobs." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/chatterbox/longtext</Config>
+  <Config Name="Voice sample" Target="VOICE_SAMPLE_PATH" Default="/voices/sample.mp3" Mode="" Description="Voice sample for cloning. Put the file in the voices folder and set this to its path inside the container, for example /voices/myvoice.wav. Can be .mp3 or .wav. A 10 to 20 second clip works best." Type="Variable" Display="always" Required="true" Mask="false">/voices/sample.mp3</Config>
+  <Config Name="Web API" Target="5123" Default="4123" Mode="tcp" Description="Web API and OpenAI-compatible speech endpoint. Container port 5123 is what this image listens on; the project README says 4123 but that is for newer builds. Change only the host port. Do not publish this port to the internet or forward it on your router: anyone who can reach it can generate speech in your cloned voice." Type="Port" Display="always" Required="true" Mask="false">4123</Config>
+  <Config Name="Force model save dir" Target="HF_HOME" Default="/cache" Mode="" Description="Points the download at the cache volume mapping. Without this the model downloads again every time the container is recreated." Type="Variable" Display="advanced" Required="true" Mask="false">/cache</Config>
+  <Config Name="GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="Unraid required variable to enable nvidia gpu usage." Type="Variable" Display="advanced" Required="true" Mask="false">all</Config>
+  <Config Name="GPU caps" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,utility" Mode="" Description="Unraid required variable to enable nvidia gpu usage." Type="Variable" Display="advanced" Required="true" Mask="false">compute,utility</Config>
+  <Config Name="Device" Target="DEVICE" Default="cuda|auto|mps|cpu" Mode="" Description="Device (auto/cuda/mps/cpu)" Type="Variable" Display="advanced" Required="true" Mask="false">cuda</Config>
+  <TailscaleStateDir/>
+</Container>

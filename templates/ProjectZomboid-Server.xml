@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>ProjectZomboid-Server</Name>
+  <Repository>indifferentbroccoli/projectzomboid-server-docker:latest</Repository>
+  <Registry>https://hub.docker.com/r/indifferentbroccoli/projectzomboid-server-docker</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support/>
+  <Project>https://projectzomboid.com/</Project>
+  <ReadMe>https://github.com/indifferentbroccoli/projectzomboid-server-docker</ReadMe>
+  <Overview>Dedicated server for Project Zomboid, packaged by indifferentbroccoli. On first start it downloads the game server files from Steam, which is ~7.5GB and can take 10 minutes or more. Wait for the log to show the server is running before trying to connect.[br][br][b]Before you start[/b][br]- Set ADMIN_PASSWORD and RCON_PASSWORD to strong, different passwords. Both are required and are empty by default.[br]- Set MEMORY_XMX_GB to less than your free RAM. The default is 8 GB, so check your server has at least that available alongside everything else it runs.[br]- Leave PUID at 99 and PGID at 100.[br][br][b]Ports[/b][br]- 16261 UDP and 16262 UDP are for players. Only forward them on your router if people outside your home network will join, and keep them matching the DEFAULT_PORT and UDP_PORT variables.[br]- [b]27015 TCP is RCON, the remote admin console. Do NOT forward it on your router or expose it to the internet.[/b] Use it only from your own network. Anyone who can reach it and guess the password has full control of the server.[br][br][b]Your data[/b][br]- The server-data folder holds your world saves, player data, mods and server settings. This is the folder to back up, so keep it under appdata where the Appdata Backup plugin includes it.[br]- The server-files folder is the game itself. It can be re-downloaded from Steam, so you can leave it out of backups to save space.[br]- SERVER_NAME sets the name of the save and config. Changing it later starts a separate, new world, so pick it before you play.[br][br][b]Updates and mods[/b][br]- UPDATE_ON_START checks Steam for a new server version every time the container starts.[br]- AUTO_MOD_UPDATE restarts the server with an in-game countdown when Workshop mods update. RESTART_DELAY and CHECK_MODS_INTERVAL control the timing. Optional Discord notifications can be set with DISCORD_ENABLED and DISCORD_WEBHOOK.[br]- FIX_MOD_CASE fixes upper and lower case file names in mods, which matters on Linux. Leave it on.[br][br][b]Tips[/b][br]- Turn on Autostart for this container on the Docker tab if you want it to start with the array.[br]- Stop the container before restoring a backup or editing the server settings by hand.[br]- Check the container Logs if players cannot connect. The first start also creates the admin account from ADMIN_USERNAME and ADMIN_PASSWORD.</Overview>
+  <Category>GameServers:</Category>
+  <WebUI/>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/icons/pz-server.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="AppData" Target="/project-zomboid" Default="/mnt/user/appdata/projectzomboid-server-docker/server-files/" Mode="rw" Description="Storage location for server files." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/projectzomboid-server-docker/server-files/</Config>
+  <Config Name="ServerData" Target="/project-zomboid-config" Default="/mnt/user/appdata/projectzomboid-server-docker/server-data/" Mode="rw" Description="Storage path for server data." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/projectzomboid-server-docker/server-data/</Config>
+  <Config Name="Port1" Target="16261" Default="16261" Mode="udp" Description="See DEFAULT_PORT variable." Type="Port" Display="always" Required="true" Mask="false">16261</Config>
+  <Config Name="Port2" Target="16262" Default="16262" Mode="udp" Description="See UDP_PORT variable." Type="Port" Display="always" Required="true" Mask="false">16262</Config>
+  <Config Name="Port3" Target="27015" Default="27015" Mode="tcp" Description="See RCON_PORT variable." Type="Port" Display="always" Required="true" Mask="false">27015</Config>
+  <Config Name="ADMIN_USERNAME" Target="ADMIN_USERNAME" Default="admin" Mode="" Description="Admin username." Type="Variable" Display="always" Required="true" Mask="false">admin</Config>
+  <Config Name="ADMIN_PASSWORD" Target="ADMIN_PASSWORD" Default="" Mode="" Description="Admin password. Please change this before starting the server." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="RCON_PASSWORD" Target="RCON_PASSWORD" Default="" Mode="" Description="RCON password." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="SERVER_NAME" Target="SERVER_NAME" Default="pzserver" Mode="" Description="Name of the server/map." Type="Variable" Display="always" Required="true" Mask="false">pzserver</Config>
+  <Config Name="DEFAULT_PORT" Target="DEFAULT_PORT" Default="16261" Mode="" Description="Default starting port for player data. See Port1 mapping." Type="Variable" Display="always" Required="true" Mask="false">16261</Config>
+  <Config Name="UDP_PORT" Target="UDP_PORT" Default="16262" Mode="" Description="UDP port. Minimum=0 Maximum=65535. See Port2 mapping." Type="Variable" Display="always" Required="true" Mask="false">16262</Config>
+  <Config Name="MAX_PLAYERS" Target="MAX_PLAYERS" Default="32" Mode="" Description="Maximum number of players that can be on the server at one time." Type="Variable" Display="always" Required="true" Mask="false">32</Config>
+  <Config Name="MEMORY_XMX_GB" Target="MEMORY_XMX_GB" Default="8" Mode="" Description="Server maximum memory allocation in GB. Sets -Xmx in ProjectZomboid64.json" Type="Variable" Display="always" Required="true" Mask="false">8</Config>
+  <Config Name="FIX_MOD_CASE" Target="FIX_MOD_CASE" Default="true|false" Mode="" Description="If set to true, creates lowercase symlinks for files and folders with uppercase characters in the mods folders (fixes case-sensitivity issues on Linux)." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="UPDATE_ON_START" Target="UPDATE_ON_START" Default="true|false" Mode="" Description="If set to false, skips downloading and validating server files from Steam on startup. The server will always be installed if start-server.sh is missing." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="SERVER_BRANCH" Target="SERVER_BRANCH" Default="" Mode="" Description="Steam branch to install (e.g. 'unstable' for Build 42 Unstable, 'legacy41' for Build 41). Leave empty for the default public branch." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="STEAM_VAC" Target="STEAM_VAC" Default="true|false" Mode="" Description="Enable Steam VAC anti-cheat." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="USE_STEAM" Target="USE_STEAM" Default="true|false" Mode="" Description="Whether the server is Steam-enabled." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="AUTO_MOD_UPDATE" Target="AUTO_MOD_UPDATE" Default="false|true" Mode="" Description="If set to true, checks for workshop mod updates and restarts the server with an in-game countdown when one is found." Type="Variable" Display="always" Required="true" Mask="false">false</Config>
+  <Config Name="CHECK_MODS_INTERVAL" Target="CHECK_MODS_INTERVAL" Default="10" Mode="" Description="Minutes between mod update checks. Minimum 10." Type="Variable" Display="always" Required="true" Mask="false">10</Config>
+  <Config Name="RESTART_DELAY" Target="RESTART_DELAY" Default="5" Mode="" Description="Minutes of in-game warnings before restarting for a mod update." Type="Variable" Display="always" Required="true" Mask="false">5</Config>
+  <Config Name="DISCORD_ENABLED" Target="DISCORD_ENABLED" Default="false|true" Mode="" Description="If set to true, also sends the restart countdown to DISCORD_WEBHOOK." Type="Variable" Display="always" Required="true" Mask="false">false</Config>
+  <Config Name="HTTP_AUTH" Target="HTTP_AUTH" Default="" Mode="" Description="Optional: user:password for basic auth on HTTP_URL requests." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="HTTP_USERNAME" Target="HTTP_USERNAME" Default="" Mode="" Description="Sent as username in the HTTP_URL request body." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="HTTP_URL" Target="HTTP_URL" Default="" Mode="" Description="Optional: when mods need an update, POSTs (username, event: mods-outdated) here every check. A positive number in the response starts a restart countdown of that many minutes and sends 'mod-update-restart' when it ends. '0' skips the countdown and restart, and the request repeats next interval." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="DISCORD_WEBHOOK" Target="DISCORD_WEBHOOK" Default="" Mode="" Description="Optional: Discord webhook URL for restart messages." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="MEMORY_XMS_GB" Target="MEMORY_XMS_GB" Default="" Mode="" Description="Optional: Server initial memory allocation in GB. Sets -Xms in ProjectZomboid64.json. If not specified, only -Xmx is configured" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="VM_ARGS" Target="VM_ARGS" Default="" Mode="" Description="Optional: extra JVM args (comma-separated) appended to vmArgs in ProjectZomboid64.json." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the server runs as. Required." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the server runs as. Required." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="RCON_PORT" Target="RCON_PORT" Default="27015" Mode="" Description="The port for the RCON (Remote Console). See Port3 mapping." Type="Variable" Display="advanced" Required="false" Mask="false">27015</Config>
+  <TailscaleStateDir/>
+</Container>

@@ -43,7 +43,7 @@ Security&#13;
 - Keep it on your local network only.</Overview>
   <Category>AI:</Category>
   <WebUI>http://[IP]:[PORT:5123]/docs</WebUI>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/templates/ChatterBox.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/icons/chatterbox-tts.png</Icon>
   <ExtraParams>--runtime=nvidia</ExtraParams>
   <PostArgs/>

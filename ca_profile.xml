@@ -1,6 +1,7 @@
+<?xml version="1.0"?>
 <CommunityApplications>
   <Profile>
-Unraid Templates: Curated Community Applications templates designed to simplify container installation. Disclaimer: I create the XML templates for easy deployment, but I did not create the underlying Docker applications themselves. I'm just an idiot with a keyboard.
+	Unraid Templates: Curated Community Applications templates designed to simplify container installation. Disclaimer: I create the XML templates for easy deployment, but I did not create the underlying Docker applications themselves. I'm just an idiot with a keyboard.
   </Profile>
   <Icon>https://avatars.githubusercontent.com/u/330428171?s=400&u=560288980a00ff1a82c429670d18c9943c7f0d79&v=4</Icon>
   <WebPage>https://github.com/UnderMoistMoss/Unraid-CA</WebPage>

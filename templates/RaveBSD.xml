@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>RaveBSD</Name>
+  <Repository>ghcr.io/idleendeavor/ravebsd:latest</Repository>
+  <Registry>https://github.com/IdleEndeavor/RaveBSD/pkgs/container/ravebsd</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/IdleEndeavor/RaveBSD/issues</Support>
+  <Project>https://github.com/IdleEndeavor/RaveBSD</Project>
+  <ReadMe/>
+  <Overview>RaveBSD is a self-hosted book and audiobook search engine created by IdleEndeavor, the developer of RaveBookSearch. It searches many free sources at once, merges the results into one ranked list, and can download books straight to your server, renamed and sorted into author folders. Built-in shelf, reading stats, optional qBittorrent integration for audiobook magnets, and optional VPN support through Gluetun. This is an unofficial template; please report app issues on the project's GitHub.&#13;
+&#13;
+Setup notes:&#13;
+- IMPORTANT, before the first start: this image runs as 99:100 and cannot fix folder ownership itself. From the Unraid terminal run: mkdir -p /mnt/user/appdata/ravebsd/data and then chown -R 99:100 /mnt/user/appdata/ravebsd&#13;
+- The WebUI walks you through first-run setup. Choose private mode (just you, or friends and family with logins). Public mode opens it to the internet and is not recommended.&#13;
+- The container runs as nobody:users (99:100) via Extra Parameters, so downloaded books get normal Unraid permissions. This image does not use PUID/PGID variables.&#13;
+- Point the eBooks and Audiobooks paths at the same folders your reading apps already use (Audiobookshelf, Kavita, Calibre-Web, etc.) and new downloads show up there automatically.&#13;
+- qBittorrent (optional): map the Downloads path to the same host folder as your qBittorrent downloads, then set the folder mapping in RaveBSD's admin panel under qBittorrent.&#13;
+- Source logins (Z-Library, Mobilism) can be entered in the admin panel under Libraries instead of as variables.&#13;
+- Anna's Archive may ask for a one-time human check, completed in the admin panel under Libraries.&#13;
+&#13;
+Optional browser sandbox (seccomp):&#13;
+RaveBSD uses a built-in Chromium browser for some sources. The project provides a seccomp profile that lets Chromium sandbox each page it opens, isolating it from the rest of the container. Without it the browser still works, just unsandboxed. To enable it, download the profile from the Unraid terminal:&#13;
+mkdir -p /mnt/user/appdata/ravebsd&#13;
+curl -L -o /mnt/user/appdata/ravebsd/seccomp-chromium.json https://raw.githubusercontent.com/IdleEndeavor/RaveBSD/main/seccomp-chromium.json&#13;
+Then add this to the end of Extra Parameters (Advanced View) and click Apply:&#13;
+--security-opt seccomp=/mnt/user/appdata/ravebsd/seccomp-chromium.json&#13;
+If the container then fails to start, check that the file path is correct, or remove the option again.&#13;
+&#13;
+Updating: read the release notes on GitHub before updating, as major versions can need manual steps.</Overview>
+  <Category>Downloaders: MediaApp:Books</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/templates/RaveBSD.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/icons/ravebsd.png</Icon>
+  <ExtraParams>--user=99:100 --shm-size=512m --read-only --tmpfs /tmp --pids-limit=512 --cap-drop=ALL --cap-add=SYS_CHROOT --cap-add=SETUID --cap-add=SETGID --security-opt no-new-privileges:true</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>Support the original developer (IdleEndeavor).</DonateText>
+  <DonateLink>https://buymeacoffee.com/parsleyafterglow</DonateLink>
+  <Requires/>
+  <Config Name="Web UI" Target="8080" Default="8080" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/ravebsd/data/" Mode="rw" Description="Settings, accounts and shelf list. Must be writable by 99:100." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/ravebsd/data/</Config>
+  <Config Name="eBooks" Target="/books" Default="" Mode="rw" Description="Where the books live on this machine." Type="Path" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Audiobooks" Target="/audiobooks" Default="" Mode="rw" Description="Where the audiobooks live on this machine." Type="Path" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Torrent client's downloads folder (mount the same folder into torrent client)." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <TailscaleStateDir/>
+</Container>

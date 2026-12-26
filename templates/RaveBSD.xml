@@ -41,8 +41,8 @@ Updating: read the release notes on GitHub before updating, as major versions ca
   <DonateText>Support the original developer (IdleEndeavor).</DonateText>
   <DonateLink>https://buymeacoffee.com/parsleyafterglow</DonateLink>
   <Requires/>
-  <Config Name="Web UI" Target="8080" Default="8080" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
-  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/ravebsd/data/" Mode="rw" Description="Settings, accounts and shelf list. Must be writable by 99:100." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/ravebsd/data/</Config>
+  <Config Name="Web UI" Target="8080" Default="8080" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/ravebsd/data/" Mode="rw" Description="Settings, accounts and shelf list. Must be writable by 99:100." Type="Path" Display="always" Required="true" Mask="false"></Config>
   <Config Name="eBooks" Target="/books" Default="" Mode="rw" Description="Where the books live on this machine." Type="Path" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Audiobooks" Target="/audiobooks" Default="" Mode="rw" Description="Where the audiobooks live on this machine." Type="Path" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Torrent client's downloads folder (mount the same folder into torrent client)." Type="Path" Display="always" Required="false" Mask="false"></Config>

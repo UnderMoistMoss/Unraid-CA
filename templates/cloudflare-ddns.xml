@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>cloudflare-ddns</Name>
+  <Repository>favonia/cloudflare-ddns:1</Repository>
+  <Registry>https://hub.docker.com/r/favonia/cloudflare-ddns</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/favonia/cloudflare-ddns/issues</Support>
+  <Project>https://github.com/favonia/cloudflare-ddns</Project>
+  <ReadMe>https://github.com/favonia/cloudflare-ddns#readme</ReadMe>
+  <Overview>Cloudflare DDNS by favonia is a small, security-focused updater that keeps your Cloudflare DNS records pointed at your current public IP address, which is useful when your internet provider gives you a dynamic IP. It detects your IP through Cloudflare itself (no third-party IP lookup services), only changes records when your address actually changes, and supports multiple domains, wildcard domains, IPv4 and IPv6, and optional notifications (Uptime Kuma, Healthchecks, and Shoutrrr for Discord, ntfy, Telegram, email and more). This is an unofficial template; please report app issues on the project's GitHub.&#13;
+&#13;
+Setup notes:&#13;
+- Create a Cloudflare API token, not the Global API Key: Cloudflare dashboard, My Profile, API Tokens, Create Token, then use the "Edit zone DNS" template and limit it to the zone(s) you use. The token needs the Zone - DNS - Edit permission.&#13;
+- DOMAINS is a comma-separated list of full domain names, for example example.org,www.example.org. Records that do not exist yet are created.&#13;
+- PROXIED sets the proxy status for records the updater creates. Existing records normally keep their current proxy status; change those on the Cloudflare DNS page. Use false for anything that is not a website (game servers, VPN, SSH), because Cloudflare can only proxy HTTP(S) traffic.&#13;
+- IPv6: in Bridge mode the container cannot see your IPv6 address, so IP6_PROVIDER defaults to none, which leaves existing AAAA records untouched. If you want AAAA records, set Network Type to Host and IP6_PROVIDER to cloudflare.trace.&#13;
+- No ports or paths are needed. The container runs as nobody:users (99:100) with a read-only filesystem and all Linux capabilities dropped (see Extra Parameters). If it fails to start with "exec /bin/ddns: operation not permitted", remove --security-opt=no-new-privileges:true from Extra Parameters.&#13;
+- The image has no shell, so the Console option will not open. Use the Logs button instead: a healthy start says your records are already up to date or were updated.&#13;
+- Migrating from oznu/cloudflare-ddns: reuse the API token if it was a scoped token, combine SUBDOMAIN and ZONE into DOMAINS (SUBDOMAIN=www and ZONE=example.org becomes www.example.org), keep the same PROXIED value, then stop the old container. Both can run side by side briefly because they set the same IP.&#13;
+- Monitoring (optional): create a Push monitor in Uptime Kuma with a 5 minute heartbeat interval and paste its Push URL into UPTIMEKUMA.&#13;
+- Warning: DELETE_ON_STOP=true deletes your DNS records every time the container stops, including during appdata backups and reboots. Leave it false unless you know you need it.&#13;
+&#13;
+Full list of settings: https://github.com/favonia/cloudflare-ddns#-all-settings</Overview>
+  <Category>Network:DNS</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/templates/cloudflare-ddns.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/UnderMoistMoss/Unraid-CA/refs/heads/main/icons/cloudflare-ddns.png</Icon>
+  <ExtraParams>--user=99:100 --read-only --cap-drop=all --security-opt=no-new-privileges:true</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>A domain using Cloudflare DNS and a Cloudflare API token with the Zone - DNS - Edit permission.</Requires>
+  <DefaultTagDescription>Stable releases of version 1 (recommended). Gets fixes and new features but never jumps to a new major version on its own.</DefaultTagDescription>
+  <Branch>
+    <Tag>edge</Tag>
+    <TagDescription>Latest unreleased development build. Can have bugs; only use it for testing.</TagDescription>
+  </Branch>
+  <Config Name="Cloudflare API Token" Target="CLOUDFLARE_API_TOKEN" Default="" Mode="" Description="Cloudflare API token with the Zone - DNS - Edit permission. Not the Global API Key." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Domains" Target="DOMAINS" Default="" Mode="" Description="Comma-separated full domain names to keep updated, for example example.org,www.example.org. Wildcards such as *.example.org are allowed." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Proxied" Target="PROXIED" Default="false|true" Mode="" Description="Turn on Cloudflare's proxy (orange cloud) for records this updater creates. Existing records normally keep their current setting. Use false for non-website services." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="IPv6 Provider" Target="IP6_PROVIDER" Default="none" Mode="" Description="How to detect your IPv6 address. none stops managing AAAA records and leaves existing ones alone (recommended in Bridge mode). Use cloudflare.trace with Host networking to manage IPv6." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="IPv4 Provider" Target="IP4_PROVIDER" Default="cloudflare.trace" Mode="" Description="How to detect your IPv4 address. cloudflare.trace works for most setups. Use none to stop managing A records." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Update Schedule" Target="UPDATE_CRON" Default="@every 5m" Mode="" Description="How often to check your IP. Accepts cron expressions or values like @every 5m. Use @once to run a single update and exit." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Update On Start" Target="UPDATE_ON_START" Default="true|false" Mode="" Description="Check your IP immediately when the container starts instead of waiting for the first scheduled check." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Delete On Stop" Target="DELETE_ON_STOP" Default="false|true" Mode="" Description="WARNING: true deletes the managed DNS records whenever the container stops, including backups and reboots. Leave false unless you need it." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="TTL" Target="TTL" Default="1" Mode="" Description="TTL in seconds for records this updater creates. 1 means Automatic in Cloudflare." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Record Comment" Target="RECORD_COMMENT" Default="" Mode="" Description="Optional comment added to records this updater creates, for example Managed by cloudflare-ddns." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="IPv4-only Domains" Target="IP4_DOMAINS" Default="" Mode="" Description="Optional. Extra comma-separated domains that should only get A (IPv4) records." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="IPv6-only Domains" Target="IP6_DOMAINS" Default="" Mode="" Description="Optional. Extra comma-separated domains that should only get AAAA (IPv6) records." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Uptime Kuma Push URL" Target="UPTIMEKUMA" Default="" Mode="" Description="Optional. Push URL from an Uptime Kuma Push monitor, for example http://192.168.1.10:3001/api/push/abc123. Set the monitor's heartbeat to match the update schedule." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Healthchecks URL" Target="HEALTHCHECKS" Default="" Mode="" Description="Optional. Healthchecks.io ping URL, for example https://hc-ping.com/your-uuid." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Shoutrrr URL" Target="SHOUTRRR" Default="" Mode="" Description="Optional. Shoutrrr notification URL for IP changes and errors, for example ntfy://ntfy.sh/your-topic or discord://token@id." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Emoji Logs" Target="EMOJI" Default="true|false" Mode="" Description="Use emojis in the log output." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Quiet Logs" Target="QUIET" Default="false|true" Mode="" Description="Reduce log output to important messages only." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <TailscaleStateDir/>
+</Container>

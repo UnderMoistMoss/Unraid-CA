@@ -19,6 +19,7 @@ Setup notes:&#13;
 - Point the eBooks and Audiobooks paths at the same folders your reading apps already use (Audiobookshelf, Kavita, Calibre-Web, etc.) and new downloads show up there automatically.&#13;
 - qBittorrent (optional): map the Downloads path to the same host folder as your qBittorrent downloads, then set the folder mapping in RaveBSD's admin panel under qBittorrent.&#13;
 - Source logins (Z-Library, Mobilism) can be entered in the admin panel under Libraries instead of as variables.&#13;
+- Reaching it by a host name that is not an IP address or a local name (.local, .lan, .ts.net)? Add that name to ALLOWED_HOSTS (Advanced View).&#13;
 - Anna's Archive may ask for a one-time human check, completed in the admin panel under Libraries.&#13;
 &#13;
 Optional browser sandbox (seccomp):&#13;
@@ -46,5 +47,7 @@ Updating: read the release notes on GitHub before updating, as major versions ca
   <Config Name="eBooks" Target="/books" Default="" Mode="rw" Description="Where the books live on this machine." Type="Path" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Audiobooks" Target="/audiobooks" Default="" Mode="rw" Description="Where the audiobooks live on this machine." Type="Path" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Torrent client's downloads folder (mount the same folder into torrent client)." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Allowed Hosts" Target="ALLOWED_HOSTS" Default="" Mode="" Description="Optional. In private mode without a password, RaveBSD only answers to IP addresses, localhost and local names (.local, .lan, .ts.net and similar). List any other host names you use to reach it, comma separated." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Trust Proxy" Target="TRUST_PROXY" Default="" Mode="" Description="Optional. Set to 1 only if RaveBSD is behind a reverse proxy, so it reads the real visitor address from X-Forwarded-For. Leave empty otherwise." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <TailscaleStateDir/>
 </Container>

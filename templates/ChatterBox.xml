@@ -7,7 +7,7 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support/>
+  <Support>https://github.com/travisvn/chatterbox-tts-api/issues</Support>
   <Project>https://github.com/travisvn/chatterbox-tts-api</Project>
   <ReadMe>https://github.com/travisvn/chatterbox-tts-api</ReadMe>
   <Overview>Local text-to-speech server with voice cloning and an OpenAI-compatible API, so apps that can talk to OpenAI speech endpoints can use it by changing the base URL. Speech is generated on your own NVIDIA GPU and nothing is sent to the cloud.&#13;
@@ -16,6 +16,7 @@ Credits&#13;
 - API server: Chatterbox TTS API by travisvn (AGPL-3.0 licence). Original project and image: github.com/travisvn/chatterbox-tts-api&#13;
 - Voice model: Chatterbox by Resemble AI (MIT licence): github.com/resemble-ai/chatterbox&#13;
 - This template only packages the existing image for Unraid and is not affiliated with either project.&#13;
+- Note: the published Docker Hub image has not been updated since June 2025. Newer features described in the project README (including its default port 4123) are not in this image.&#13;
 &#13;
 Requirements&#13;
 - An NVIDIA GPU with the Nvidia Driver plugin installed. Add --runtime=nvidia to Extra Parameters and keep NVIDIA_VISIBLE_DEVICES and NVIDIA_DRIVER_CAPABILITIES set.&#13;
@@ -60,6 +61,6 @@ Security&#13;
   <Config Name="Force model save dir" Target="HF_HOME" Default="/cache" Mode="" Description="Points the download at the cache volume mapping. Without this the model downloads again every time the container is recreated." Type="Variable" Display="advanced" Required="true" Mask="false"></Config>
   <Config Name="GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="Unraid required variable to enable nvidia gpu usage." Type="Variable" Display="advanced" Required="true" Mask="false"></Config>
   <Config Name="GPU caps" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,utility" Mode="" Description="Unraid required variable to enable nvidia gpu usage." Type="Variable" Display="advanced" Required="true" Mask="false"></Config>
-  <Config Name="Device" Target="DEVICE" Default="cuda|auto|mps|cpu" Mode="" Description="Device (auto/cuda/mps/cpu)" Type="Variable" Display="advanced" Required="true" Mask="false"></Config>
+  <Config Name="Device" Target="DEVICE" Default="cuda|auto|cpu" Mode="" Description="Device to run the model on. cuda uses your NVIDIA GPU (recommended), auto picks automatically, cpu is very slow." Type="Variable" Display="advanced" Required="true" Mask="false"></Config>
   <TailscaleStateDir/>
 </Container>
